@@ -419,6 +419,74 @@ function Lock({ guarded }: { guarded: boolean }) {
   );
 }
 
+/* ---------------------- draggable sticker -------------------------- */
+
+type Bounds = { left: number; right: number; top: number; bottom: number };
+
+// Keeps the sticker inside the sketch board on every screen, touch included.
+// The limits are measured from layout (offset sizes ignore the sticker's tilt and
+// scale animation) and re-measured whenever the board or sticker changes size,
+// so they stay right on small phones and after fonts load or the phone rotates.
+function DragSticker({
+  sticker,
+  index,
+  board,
+}: {
+  sticker: (typeof STICKERS)[number];
+  index: number;
+  board: React.RefObject<HTMLDivElement | null>;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [bounds, setBounds] = useState<Bounds>({
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+  });
+
+  useEffect(() => {
+    const el = ref.current;
+    const box = board.current;
+    if (!el || !box) return undefined;
+    const measure = () =>
+      setBounds({
+        left: -el.offsetLeft,
+        top: -el.offsetTop,
+        right: Math.max(0, box.clientWidth - el.offsetLeft - el.offsetWidth),
+        bottom: Math.max(0, box.clientHeight - el.offsetTop - el.offsetHeight),
+      });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [board]);
+
+  return (
+    <motion.div
+      ref={ref}
+      drag
+      dragConstraints={bounds}
+      dragElastic={0}
+      dragMomentum={false}
+      initial={{ opacity: 0, scale: 0.6, rotate: sticker.rotate }}
+      animate={{ opacity: 1, scale: 1, rotate: sticker.rotate }}
+      whileHover={{ scale: 1.05 }}
+      whileDrag={{ scale: 1.1, rotate: 0 }}
+      transition={{
+        type: "spring",
+        stiffness: 300,
+        damping: 20,
+        delay: 2.4 + index * 0.1,
+      }}
+      className={`absolute ${sticker.className} z-10 flex cursor-grab touch-none select-none items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1.5 font-mono text-xs font-semibold text-ink shadow-sticker active:cursor-grabbing md:px-3.5 md:py-1.5 ${sticker.color}`}
+      title="Drag me"
+    >
+      {sticker.text}
+    </motion.div>
+  );
+}
+
 /* ------------------------------ component -------------------------- */
 
 // The board is animated and depends on the visitor's motion preference, which the
@@ -1004,27 +1072,7 @@ function VaultBoard({ className = "" }: { className?: string }) {
         <Doodle type="squiggle" className="left-1 top-[44%]" size={36} />
 
         {STICKERS.map((s, i) => (
-          <motion.div
-            key={s.text}
-            drag
-            dragConstraints={board}
-            dragElastic={0.12}
-            dragMomentum={false}
-            initial={{ opacity: 0, scale: 0.6, rotate: s.rotate }}
-            animate={{ opacity: 1, scale: 1, rotate: s.rotate }}
-            whileHover={{ scale: 1.05 }}
-            whileDrag={{ scale: 1.1, rotate: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 300,
-              damping: 20,
-              delay: 2.4 + i * 0.1,
-            }}
-            className={`absolute ${s.className} z-10 flex cursor-grab touch-none select-none items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1.5 font-mono text-xs font-semibold text-ink shadow-sticker active:cursor-grabbing md:px-3.5 md:py-1.5 ${s.color}`}
-            title="Drag me"
-          >
-            {s.text}
-          </motion.div>
+          <DragSticker key={s.text} sticker={s} index={i} board={board} />
         ))}
 
         <p className="absolute bottom-1 left-1/2 -translate-x-1/2 -rotate-2 whitespace-nowrap font-hand text-2xl text-ink-soft">
@@ -1032,30 +1080,32 @@ function VaultBoard({ className = "" }: { className?: string }) {
         </p>
       </div>
 
-      {/* controls + readout (plain notebook UI, no card) */}
+      {/* controls + readout */}
       <div className="mx-auto w-full max-w-[520px] px-2 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={deposit}
             disabled={busy || drained}
-            className={`btn-ghost px-4 py-2 text-sm ${act}`}
+            className={`btn-ghost whitespace-nowrap px-3 py-2 text-sm ${act}`}
           >
             <Plus size={14} strokeWidth={3} aria-hidden /> deposit
           </button>
+
           <button
             type="button"
             onClick={withdraw}
             disabled={busy || drained}
-            className={`btn-ghost px-4 py-2 text-sm ${act}`}
+            className={`btn-ghost whitespace-nowrap px-3 py-2 text-sm ${act}`}
           >
             <Minus size={14} strokeWidth={3} aria-hidden /> withdraw
           </button>
+
           {drained ? (
             <button
               type="button"
               onClick={reset}
-              className="btn-ink px-4 py-2 text-sm"
+              className="btn-ink whitespace-nowrap px-3 py-2 text-sm"
             >
               <RotateCcw size={14} strokeWidth={3} aria-hidden /> redeploy
             </button>
@@ -1064,12 +1114,36 @@ function VaultBoard({ className = "" }: { className?: string }) {
               type="button"
               onClick={attack}
               disabled={busy}
-              className={`btn-ink px-4 py-2 text-sm ${act}`}
+              className={`btn-ink whitespace-nowrap px-3 py-2 text-sm ${act}`}
             >
               <Skull size={14} strokeWidth={2.6} aria-hidden /> attack
             </button>
           )}
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={guard}
+            onClick={toggleGuard}
+            disabled={busy || drained}
+            className={`btn-ghost whitespace-nowrap px-3.5 py-2 font-mono text-[11px] ${act}`}
+          >
+            {guard ? (
+              <ShieldCheck size={14} strokeWidth={2.6} aria-hidden />
+            ) : (
+              <ShieldOff size={14} strokeWidth={2.6} aria-hidden />
+            )}
+            nonReentrant
+            <span
+              aria-hidden
+              className={`h-2.5 w-2.5 rounded-full border border-ink transition-colors ${
+                guard ? "bg-ink" : "bg-sticker-orange"
+              }`}
+            />
+          </button>
         </div>
+
+        {/* Keep your existing invariant readout and log below this point */}
 
         <div className="mt-4 font-mono text-xs text-ink-soft">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -1087,27 +1161,6 @@ function VaultBoard({ className = "" }: { className?: string }) {
             <span className="text-ink-mute">
               · invariant {solvent ? "holds" : "broken"}
             </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={guard}
-              onClick={toggleGuard}
-              disabled={busy || drained}
-              className={`btn-ghost ml-auto px-3 py-1 font-mono text-[11px] ${act}`}
-            >
-              {guard ? (
-                <ShieldCheck size={14} strokeWidth={2.6} aria-hidden />
-              ) : (
-                <ShieldOff size={14} strokeWidth={2.6} aria-hidden />
-              )}
-              nonReentrant
-              <span
-                aria-hidden
-                className={`h-2.5 w-2.5 rounded-full border border-ink transition-colors ${
-                  guard ? "bg-ink" : "bg-sticker-orange"
-                }`}
-              />
-            </button>
           </p>
           <div
             className="mt-2 min-h-[4.1rem] space-y-0.5 border-l-2 border-dashed border-ink/20 pl-3 text-[11px] leading-[1.3rem]"

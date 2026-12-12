@@ -87,7 +87,7 @@ function Keycaps({
   return (
     <h1
       aria-label={profile.name}
-      className="flex flex-wrap gap-2 sm:gap-2.5 md:flex-nowrap"
+      className="hero-name flex flex-nowrap gap-1.5 sm:gap-2.5"
     >
       {letters.map((letter, i) => (
         <motion.span
@@ -114,12 +114,6 @@ function Keycaps({
         >
           <span
             data-pressed={pressed.has(letter)}
-            style={{
-              width: "clamp(3.6rem, 8vw, 6.5rem)",
-              height: "clamp(3.6rem, 8vw, 6.5rem)",
-              fontSize: "clamp(2.6rem, 6.5vw, 4.8rem)",
-              flex: "0 0 auto",
-            }}
             className={
               "keycap hero-keycap " + KEY_COLORS[i % KEY_COLORS.length]
             }
@@ -132,7 +126,7 @@ function Keycaps({
   );
 }
 
-// "psst, type my name": one dot per letter, filling with that keycap's colour as you type.
+// "hey, type my name": one dot per letter, filling with that keycap's colour as you type.
 function TypeHint({ word, progress }: { word: string; progress: number }) {
   const letters = word.toUpperCase().split("");
   return (

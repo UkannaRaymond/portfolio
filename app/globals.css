@@ -398,18 +398,45 @@ html:has(.nb) {
 }
 
 /* Match the reference hero proportions and hold the status row below the intro. */
-.hero-intro-grid { grid-template-columns: minmax(0, 1fr); }
-.hero-security-art { width: min(100%, 460px); height: auto; justify-self: center; }
+.hero-intro-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero-security-art {
+  width: min(100%, 460px);
+  height: auto;
+  justify-self: center;
+}
 @media (min-width: 768px) {
-  .hero-intro-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: minmax(460px, auto) auto; column-gap: 2rem; row-gap: 0.25rem; }
-  .hero-security-art { width: calc(100% + 3rem); max-width: 540px; height: auto; margin-left: -2rem; justify-self: start; }
+  .hero-intro-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(460px, auto) auto;
+    column-gap: 2rem;
+    row-gap: 0.25rem;
+  }
+  .hero-security-art {
+    width: calc(100% + 3rem);
+    max-width: 540px;
+    height: auto;
+    margin-left: -2rem;
+    justify-self: start;
+  }
 }
 
+/* The name always stays on one row. On phones the six keys, five gaps and the
+   page padding share the screen width (iPhone 16, Galaxy A55, small Androids). */
+.hero-name {
+  --key: clamp(2.4rem, calc((100vw - 4.9rem) / 6), 6.5rem);
+}
+@media (min-width: 640px) {
+  .hero-name {
+    --key: clamp(3.6rem, 8vw, 6.5rem);
+  }
+}
 .hero-keycap {
-  width: clamp(3.25rem, 7.5vw, 6rem);
-  height: clamp(3.25rem, 7.5vw, 6rem);
+  width: var(--key);
+  height: var(--key);
   flex: 0 0 auto;
-  font-size: clamp(2.3rem, 6vw, 4.5rem);
+  font-size: calc(var(--key) * 0.74);
 }
 
 .security-sketch {
