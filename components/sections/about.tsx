@@ -3,16 +3,16 @@ import { Reveal } from "@/components/reveal";
 
 const principles = [
   {
-    title: "Build it once, build it right",
-    body: "I optimize for dependable software, treating edge cases as part of the feature—not an afterthought.",
+    title: "Security first",
+    body: "Access control, custom errors and reentrancy protection are part of the first draft of a contract, not a later patch.",
   },
   {
-    title: "Think beyond the ticket",
-    body: "When I add a feature, I look for opportunities to simplify what comes next through reusable pieces and clear architecture.",
+    title: "Test like it holds money",
+    body: "Foundry unit and integration tests with mock contracts for every behaviour a contract promises.",
   },
   {
-    title: "Code people can follow",
-    body: "I value code that's easy to understand and modify over code that's merely impressive.",
+    title: "Own the whole product",
+    body: "From the Solidity contract to the Next.js interface and the PostgreSQL backend, I can ship the full path a user takes.",
   },
 ];
 
@@ -25,28 +25,26 @@ export function About() {
     >
       <div className="container-page">
         <Reveal>
-          <SectionHeading eyebrow="About" title="Who I am and how I work" />
+          <SectionHeading eyebrow="// 01 About" title="Who I am and how I work" />
         </Reveal>
 
         <div className="mt-10 text-lg grid gap-12 md:grid-cols-2">
           <Reveal delay={0.05} className="space-y-3 text-muted-foreground">
             <p>
-              I'm Ukanna Raymond, a full-stack engineer. I build reliable
-              software from the database schema to the pixel a user actually
-              clicks on. I work across the entire product stack, turning complex
-              business problems into systems that are fast, correct, and built
-              to last.
+              I'm Ukanna Raymond, a smart contract engineer working in Solidity
+              and Foundry. I've built a lottery on Chainlink VRF and Automation,
+              a price-feed crowdfunding contract, ERC20 and ERC721 tokens, and
+              I'm developing an overcollateralized stablecoin.
             </p>
             <p>
-              Most of my work has been on products where reliability matters
-              —from billing systems to real-time applications. I care about
-              clean architecture, thoughtful design, and software that's built
-              to last.
+              Before and alongside Web3, I've been a full-stack developer:
+              Next.js, TypeScript, Node.js and PostgreSQL, including a real-time
+              collaboration platform. That's why I can take a product from the
+              contract to the interface.
             </p>
             <p>
-              If you need an engineer who can own a problem from idea to
-              production and cares as much about long-term maintainability as
-              shipping, let's talk.
+              I work remotely and like small teams with high ownership. If
+              you're building across Web2 and Web3, let's talk.
             </p>
           </Reveal>
 

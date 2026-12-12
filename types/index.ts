@@ -4,6 +4,8 @@ export type NavLink = {
 };
 
 export type SkillCategory =
+  | "Smart Contracts"
+  | "Web3 Tooling"
   | "Frontend"
   | "Backend"
   | "Database"
@@ -19,6 +21,7 @@ export type Skill = {
 
 export type Project = {
   slug: string;
+  category: "web3" | "web2";
   title: string;
   description: string;
   summary: string;
@@ -30,24 +33,14 @@ export type Project = {
   featured: boolean;
   year: string;
   role: string;
-  overview: string;
-  problem: string;
-  solution: string;
-  architecture: string;
-  challenges: string;
-  lessonsLearned: string;
+  overview?: string;
+  problem?: string;
+  solution?: string;
+  architecture?: string;
+  challenges?: string;
+  lessonsLearned?: string;
 };
 
-export type ExperienceItem = {
-  id: string;
-  company: string;
-  role: string;
-  start: string;
-  end: string;
-  location: string;
-  summary: string;
-  highlights: string[];
-};
 
 export type SocialLink = {
   label: string;

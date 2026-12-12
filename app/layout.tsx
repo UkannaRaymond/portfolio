@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Toaster } from "sonner";
-
-import { ThemeProvider } from "@/components/theme-provider";
 import { MotionProvider } from "@/components/motion-provider";
 import { siteConfig } from "@/lib/data/metadata";
 import "./globals.css";
@@ -41,18 +39,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <MotionProvider>
-            {children}
-            <Toaster richColors position="bottom-right" />
-          </MotionProvider>
-        </ThemeProvider>
+      <body
+        className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
+      >
+        <MotionProvider>
+          {children}
+          <Toaster richColors position="bottom-right" />
+        </MotionProvider>
       </body>
     </html>
   );

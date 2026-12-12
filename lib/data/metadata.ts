@@ -1,21 +1,12 @@
-// PLACEHOLDER — replace with your real details before deploying.
-
 export const siteConfig = {
   name: "Ukanna Raymond",
-  title: "Ukanna Raymond — Full Stack Software Engineer",
-  role: "Full Stack Software Engineer",
+  title: "Ukanna Raymond — Smart Contract Engineer",
+  role: "Smart Contract Engineer & Full-Stack Developer",
   description:
-    "Full Stack Engineer building secure, scalable web applications for startups and businesses. I transform complex ideas into fast, reliable software—from intuitive user experiences to robust backend systems—building products that are designed to perform, scale, and last.",
+    "Smart contract engineer building on Ethereum with Solidity and Foundry — DeFi, ERC20/ERC721 tokens, Chainlink integrations — and the full-stack Web2 apps (Next.js, TypeScript, PostgreSQL) that put them in users' hands.",
   url: "https://ukannaraymond.vercel.app",
   ogImage: "/projects/og-image.png",
   email: "ukannaraymond@gmail.com",
   location: "Remote",
-  keywords: [
-    "Full Stack Engineer",
-    "Software Engineer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-  ],
+  keywords: ["Smart Contract Engineer","Solidity","Foundry","Ethereum","DeFi","Chainlink","Web3","Next.js","TypeScript","Full Stack Engineer"],
 };

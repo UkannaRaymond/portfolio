@@ -2,7 +2,93 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "decentralized-stablecoin",
+    category: "web3",
+    title: "Decentralized Stablecoin",
+    description: "An overcollateralized stablecoin protocol (in development).",
+    summary: "An overcollateralized stablecoin protocol with a separate stablecoin contract and a DSCEngine. Collateral accounting, deposits and withdrawals, and controlled minting and burning, protected by access control, custom errors and reentrancy guards.",
+    image: "/projects/web3-decentralized-stablecoin.svg",
+    gallery: ["/projects/web3-decentralized-stablecoin.svg"],
+    tech: ["Solidity","Foundry","OpenZeppelin"],
+    github: "", // TODO: paste repo URL
+    liveUrl: "", // TODO: Sepolia/Etherscan link if deployed
+    featured: true,
+    year: "2026",
+    role: "Solo builder — contracts, tests, deployment scripts",
+    overview: "An overcollateralized stablecoin protocol with a separate stablecoin contract and a DSCEngine. Collateral accounting, deposits and withdrawals, and controlled minting and burning, protected by access control, custom errors and reentrancy guards.",
+    architecture: "Two contracts: the stablecoin token, and DSCEngine, which owns collateral accounting and is the only path for minting and burning.",
+  },
+  {
+    slug: "smart-lottery",
+    category: "web3",
+    title: "Smart Lottery",
+    description: "A round-based Ethereum lottery with verifiable randomness.",
+    summary: "A round-based lottery with configurable entrance fees, participant tracking and an automated lifecycle. Chainlink VRF v2.5 picks the winner and Chainlink Automation runs the upkeep; prizes are paid out through pull-based withdrawals.",
+    image: "/projects/web3-smart-lottery.svg",
+    gallery: ["/projects/web3-smart-lottery.svg"],
+    tech: ["Solidity","Foundry","Chainlink VRF v2.5","Chainlink Automation"],
+    github: "", // TODO: paste repo URL
+    liveUrl: "", // TODO: Sepolia/Etherscan link if deployed
+    featured: true,
+    year: "2026",
+    role: "Solo builder — contracts, tests, deployment scripts",
+    overview: "A round-based lottery with configurable entrance fees, participant tracking and an automated lifecycle. Chainlink VRF v2.5 picks the winner and Chainlink Automation runs the upkeep; prizes are paid out through pull-based withdrawals.",
+    architecture: "Automation checks upkeep conditions, VRF supplies verifiable randomness, and winners claim prizes via pull-based withdrawals with fee accounting.",
+  },
+  {
+    slug: "fundme",
+    category: "web3",
+    title: "FundMe",
+    description: "Crowdfunding contract with a USD-denominated minimum.",
+    summary: "A crowdfunding contract that accepts ETH with a minimum USD-denominated contribution, using Chainlink Price Feeds for ETH-to-USD conversion, funder tracking and owner-restricted withdrawals.",
+    image: "/projects/web3-fundme.svg",
+    gallery: ["/projects/web3-fundme.svg"],
+    tech: ["Solidity","Foundry","Chainlink Price Feeds"],
+    github: "", // TODO: paste repo URL
+    liveUrl: "", // TODO: Sepolia/Etherscan link if deployed
+    featured: true,
+    year: "2026",
+    role: "Solo builder — contracts, tests, deployment scripts",
+    overview: "A crowdfunding contract that accepts ETH with a minimum USD-denominated contribution, using Chainlink Price Feeds for ETH-to-USD conversion, funder tracking and owner-restricted withdrawals.",
+    architecture: "Price-feed conversion on every contribution, per-funder tracking, and withdrawals restricted to the owner.",
+  },
+  {
+    slug: "nft-collection",
+    category: "web3",
+    title: "NFT Collection",
+    description: "Two ERC721 collections, one with fully on-chain dynamic metadata.",
+    summary: "Two ERC721 implementations: Odogwu NFT with externally supplied token URIs, and Mood NFT with dynamic metadata (Base64-encoded JSON with embedded SVG artwork). Deployment scripts and tests cover minting, ownership and metadata.",
+    image: "/projects/web3-nft-collection.svg",
+    gallery: ["/projects/web3-nft-collection.svg"],
+    tech: ["Solidity","Foundry","OpenZeppelin","ERC721"],
+    github: "", // TODO: paste repo URL
+    liveUrl: "", // TODO: Sepolia/Etherscan link if deployed
+    featured: true,
+    year: "2026",
+    role: "Solo builder — contracts, tests, deployment scripts",
+    overview: "Two ERC721 implementations: Odogwu NFT with externally supplied token URIs, and Mood NFT with dynamic metadata (Base64-encoded JSON with embedded SVG artwork). Deployment scripts and tests cover minting, ownership and metadata.",
+    architecture: "OpenZeppelin ERC721 base; Mood NFT builds its token URI on-chain from Base64 JSON and SVG.",
+  },
+  {
+    slug: "cedartoken",
+    category: "web3",
+    title: "CedarToken",
+    description: "A fixed-supply ERC20 token.",
+    summary: "A fixed-supply ERC20 token (1,000 CT minted to the deployer) with transfers and allowances, plus deployment scripts and Foundry tests for initialization and ERC20 behaviour.",
+    image: "/projects/web3-cedartoken.svg",
+    gallery: ["/projects/web3-cedartoken.svg"],
+    tech: ["Solidity","Foundry","OpenZeppelin","ERC20"],
+    github: "", // TODO: paste repo URL
+    liveUrl: "", // TODO: Sepolia/Etherscan link if deployed
+    featured: false,
+    year: "2026",
+    role: "Solo builder — contracts, tests, deployment scripts",
+    overview: "A fixed-supply ERC20 token (1,000 CT minted to the deployer) with transfers and allowances, plus deployment scripts and Foundry tests for initialization and ERC20 behaviour.",
+    architecture: "OpenZeppelin ERC20 with the full supply minted once at deployment.",
+  },
+  {
     slug: "workflo",
+    category: "web2",
     title: "Workflo",
     description: "An open-source alternative to Slack for team communication.",
     summary:
@@ -45,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "newhaven-estate",
+    category: "web2",
     title: "NewHaven Estate",
     description:
       "A modern real estate platform for discovering and managing property listings.",
@@ -81,6 +168,7 @@ export const projects: Project[] = [
   },
   {
     slug: "inkflow",
+    category: "web2",
     title: "InkFlow",
     description:
       "A full-stack blogging platform with real-time comments and presence.",
@@ -101,7 +189,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/UkannaRaymond/blog-inkflow",
     liveUrl: "https://blog-inkflow.vercel.app",
-    featured: true,
+    featured: false,
     year: "2026",
     role: "Solo builder — product, backend, and frontend",
     overview:
@@ -119,6 +207,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-page-summarizer",
+    category: "web2",
     title: "AI Page Summarizer",
     description:
       "A Chrome extension that summarizes any webpage with AI in one click.",
@@ -133,7 +222,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/UkannaRaymond/AI-page-summarizer",
     liveUrl: "",
-    featured: true,
+    featured: false,
     year: "2026",
     role: "Solo builder",
     overview:

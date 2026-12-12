@@ -1,6 +1,19 @@
 import type { Skill } from "@/types";
 
 export const skills: Skill[] = [
+  { name: "Solidity", category: "Smart Contracts" },
+  { name: "EVM", category: "Smart Contracts" },
+  { name: "ERC20", category: "Smart Contracts" },
+  { name: "ERC721", category: "Smart Contracts" },
+  { name: "DeFi", category: "Smart Contracts" },
+  { name: "Access control", category: "Smart Contracts" },
+  { name: "Reentrancy protection", category: "Smart Contracts" },
+  { name: "Foundry (Forge, Cast, Anvil)", category: "Web3 Tooling" },
+  { name: "OpenZeppelin", category: "Web3 Tooling" },
+  { name: "Chainlink VRF v2.5", category: "Web3 Tooling" },
+  { name: "Chainlink Automation", category: "Web3 Tooling" },
+  { name: "Chainlink Price Feeds", category: "Web3 Tooling" },
+
   { name: "React", category: "Frontend" },
   { name: "Next.js", category: "Frontend" },
   { name: "TypeScript", category: "Frontend" },
