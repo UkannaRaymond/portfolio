@@ -29,6 +29,7 @@
     "react-icons": "^5.7.0",
     "resend": "^6.17.2",
     "simple-icons": "^16.40.0",
+    "sonner": "^2.0.8",
     "tailwind-merge": "2.6.0",
     "tailwindcss": "4.3.2",
     "tw-animate-css": "^1.2.5",
